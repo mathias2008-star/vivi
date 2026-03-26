@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Vivi 💖</title>
+<script type="text/javascript" src="v3.js"></script>
+<link rel="stylesheet" href="v1.css">
+<link rel="icon" href="viv.ico" type="image/x-icon">
+</head>
+
+<body>
+
+<div class="video-fondo"></div>
+
+<div class="corazones"></div>
+
+<audio id="clickSound">
+    <source src="Los Temerarios - Sé Que Te Amo (Video Oficial) [5c5uRS8hczo].mp3" type="audio/mpeg">
+</audio>
+
+<div class="contenedor" id="inicio">
+    <h1 id="texto"></h1>
+
+    <h2>¿Quisieras andar conmigo y ser mi enamorada Vivi? 💖</h2>
+
+    <button class="si" onclick="aceptar()">Sí ❤️</button>
+    <button class="no" onclick="mover(this)">No 🥺</button>
+
+    <p id="contador"></p>
+</div>
+
+<div class="contenedor final" id="final">
+    <h1>💖 Te quiero muchísimo Vivi 💖</h1>
+    <img src="viv.jpeg">
+    <p>
+        EL TE AMO EN DIFERENTES IDIOMAS💘<br>
+        Te amo ❤️<br>
+        I love you 🇺🇸💝<br>
+        Je t'aime 🇫🇷💓<br>
+        Ti amo 🇮🇹😽<br>
+        Ich liebe dich 🇩🇪🙈<br>
+        Eu te amo 🇧🇷😍<br>
+        愛してる 🇯🇵💯
+    </p>
+</div>
+
+<script>
+
+const mensaje = "Hola Vivi... 💌 Desde que te conocí, algo en mí cambió... y hoy quiero preguntarte algo muy especial...";
+let i = 0;
+
+function escribir() {
+    if (i < mensaje.length) {
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir, 50);
+    }
+}
+escribir();
+
+let intentos = 0;
+function mover(boton) {
+    intentos++;
+    if (intentos < 6) {
+        boton.style.position = "absolute";
+        boton.style.top = Math.random() * window.innerHeight + "px";
+        boton.style.left = Math.random() * window.innerWidth + "px";
+
+        document.getElementById("contador").innerText = "😅 Inténtelo con el botón SI";
+    } else {
+        boton.innerText = "Ya no 😅";
+        boton.onclick = null;
+    }
+}
+
+function aceptar() {
+    document.getElementById("clickSound").play();
+
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+
+const fechaInicio = new Date("2024-08-10");
+
+function actualizarContador() {
+    const ahora = new Date();
+    const diff = ahora - fechaInicio;
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("contador").innerText =
+        "Desde que te conocí han pasado " + dias + " días 💖";
+}
+
+setInterval(actualizarContador, 1000);
+
+document.body.addEventListener("click", function() {
+    let iframe = document.getElementById("video");
+    if (iframe) {
+        iframe.src = iframe.src.replace("mute=1", "mute=0");
+    }
+}, { once: true });
+
+function crearCorazones() {
+    const contenedor = document.querySelector(".corazones");
+    const corazones = [];
+    const total = 15;
+
+    for (let i = 0; i < total; i++) {
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "💖";
+
+        corazon.style.left = Math.random() * window.innerWidth + "px";
+        corazon.style.top = Math.random() * window.innerHeight + "px";
+
+        contenedor.appendChild(corazon);
+
+        corazones.push({
+            el: corazon,
+            x: parseFloat(corazon.style.left),
+            y: parseFloat(corazon.style.top),
+            vx: (Math.random() * 2 + 1) * (Math.random() < 0.5 ? 1 : -1),
+            vy: (Math.random() * 2 + 1) * (Math.random() < 0.5 ? 1 : -1)
+        });
+    }
+
+    function moverCorazones() {
+        for (let c of corazones) {
+            c.x += c.vx;
+            c.y += c.vy;
+
+            if (c.x < 0 || c.x + 25 > window.innerWidth) c.vx *= -1;
+            if (c.y < 0 || c.y + 25 > window.innerHeight) c.vy *= -1;
+
+            c.el.style.left = c.x + "px";
+            c.el.style.top = c.y + "px";
+        }
+        requestAnimationFrame(moverCorazones);
+    }
+
+    moverCorazones();
+}
+
+crearCorazones();
+
+</script>
+
+</body>
+</html>
